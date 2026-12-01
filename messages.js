@@ -1,0 +1,27 @@
+// Modifie les textes directement dans cet objet (une entrée par jour).
+window.adventMessages = {
+  1: "Premier jour de décembre, et déjà un sourire de plus à ton actif : le mien, grâce à toi ❤️",
+  2: "Tu es la raison pour laquelle les jours d'hiver me paraissent plus chauds.",
+  3: "Trois bonnes raisons de t'aimer aujourd'hui ? Ton sourire, ton rire, et ta façon d'être toi.",
+  4: "Si je devais choisir un cadeau pour toujours, ce serait de rester à tes côtés.",
+  5: "Un petit défi du jour : pense à un souvenir qui te fait sourire, et dis-le-moi ce soir 😘",
+  6: "Même loin de toi, je pense à toi. Surtout quand il fait froid.☃️",
+  7: "Tu sais ce qui est le plus beau dans ce calendrier ? C'est que chaque case est pour toi.",
+  8: "Je t'aime un peu plus chaque jour, et ce n'est pas près de s'arrêter.",
+  9: "Neuf jours déjà. J'espère que ce calendrier te fait autant plaisir qu'il m'a fait plaisir à préparer.",
+  10: "Avec toi, même un simple chocolat chaud (pas de vache🤦‍♂️) devient un grand moment ☕",
+  11: "Rien n'est mieux qu'un câlin sous un plaid quand il fait froid dehors.",
+  12: "Douze jours de passés, douze fois plus de raisons de te dire merci d'être là.",
+  13: "Treize, mon chiffre porte-bonheur, parce que c'est le jour où je te dis que tu comptes énormément pour moi.",
+  14: "Je ne sais pas ce que l'avenir nous réserve, mais je sais que je veux le vivre avec toi.",
+  15: "À mi-chemin du calendrier, je voulais juste te rappeler que tu es incroyable.",
+  16: "Tu es ma personne préférée, même un lundi matin.",
+  17: "Sapin, guirlandes, lumières… mais le plus brillant, c'est toi ✨",
+  18: "Il ne reste que quelques jours avant Noël, et j'ai hâte de passer ces moments avec toi.",
+  19: "Demain, une case un peu spéciale t'attend. Patience, mon cœur 😉",
+  20: "Joyeux deux ans mon cœur ❤️ Le mdp : cocacherry201224 : https://khoyez.me/Site-perso/",
+  21: "Merci pour ces deux années, et pour toutes celles qui viendront.",
+  22: "Si je pouvais t'offrir une étoile, je te donnerais la plus brillante du ciel.",
+  23: "Demain, c'est Noël. Mais pour moi, c'est déjà Noël quand je suis avec toi 🎄",
+  24: "Joyeux Noël ❤️ (j'espère que mon cadeau te plaira)"
+};

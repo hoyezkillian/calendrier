@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#731d2b">
+  <title>Calendrier de l’Avent ❤️</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="messages.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="intro" id="intro" aria-labelledby="intro-title">
+      <div class="intro__content">
+        <p class="eyebrow">Une petite surprise chaque jour</p>
+        <h1 id="intro-title">Calendrier de l'Avent</h1>
+      <button class="discover-button" id="discover" type="button">OUVRIR !!</button>
+      </div>
+    </section>
+
+    <section class="calendar-screen" id="calendar" aria-labelledby="calendar-title" aria-hidden="true">
+      <div class="calendar-content">
+        <p class="eyebrow">Du 1er au 24 décembre</p>
+        <h1 id="calendar-title">Ton super calendrier de l'avent ❤️</h1>
+        <p class="calendar-hint">Ouvre une case chaque jour, ou rattrape celles que tu as manquées.</p>
+        <div class="calendar-grid" id="calendar-grid" aria-label="Calendrier de l'Avent, 24 cases"></div>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="message-dialog" id="message-dialog" aria-labelledby="dialog-title">
+    <div class="message-dialog__paper">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Fermer">×</button>
+      <p class="eyebrow" id="dialog-day"></p>
+      <h2 id="dialog-title">Ton petit mot</h2>
+      <div class="dialog-message" id="dialog-message"></div>
+    </div>
+  </dialog>
+</body>
+</html>

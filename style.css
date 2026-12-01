@@ -1,0 +1,388 @@
+:root {
+  color-scheme: light;
+  --wine: #741d2b;
+  --wine-dark: #4c1420;
+  --red: #a52a38;
+  --cream: #fff3dc;
+  --kraft: #d7b98b;
+  --shadow: 0 12px 30px rgb(52 14 21 / 24%);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--cream);
+  background-color: var(--wine);
+  background-image:
+    url("images/motif-triangles.png"),
+    repeating-linear-gradient(135deg, #812535 0 14px, #711d2b 14px 28px, #8e2937 28px 42px);
+  background-repeat: repeat, repeat;
+  background-size: auto, 56px 56px;
+}
+
+button {
+  font: inherit;
+}
+
+.intro,
+.calendar-screen {
+  min-height: 100vh;
+}
+
+.intro {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 2rem;
+  text-align: center;
+  opacity: 1;
+  transition: opacity 700ms ease, visibility 700ms ease;
+}
+
+.intro::before {
+  position: absolute;
+  z-index: -1;
+  inset: -18px;
+  content: "";
+  background-color: var(--wine);
+  background-image:
+    url("images/motif-triangles.png"),
+    repeating-linear-gradient(135deg, #812535 0 14px, #711d2b 14px 28px, #8e2937 28px 42px);
+  background-repeat: repeat, repeat;
+  background-size: auto, 56px 56px;
+  filter: blur(7px);
+  transform: scale(1.03);
+}
+
+.intro.is-hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro__content {
+  width: min(100%, 680px);
+  padding: clamp(2rem, 8vw, 5rem) clamp(1.5rem, 7vw, 4.5rem);
+  border: 1px solid rgb(255 243 220 / 42%);
+  border-radius: 1rem;
+  background: rgb(76 20 32 / 76%);
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  margin: 0 0 0.85rem;
+  color: #e6c99c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.intro h1,
+.calendar-screen h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.discover-button {
+  margin-top: 2rem;
+  padding: 0.9rem 2rem;
+  border: 2px solid var(--cream);
+  border-radius: 999px;
+  color: var(--wine-dark);
+  background: var(--cream);
+  box-shadow: 0 5px 0 #c7a77b;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 700;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.discover-button:hover {
+  background: #ffe8c0;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #c7a77b;
+}
+
+.discover-button:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #c7a77b;
+}
+
+.calendar-screen {
+  display: grid;
+  place-items: start center;
+  padding: clamp(2.5rem, 7vh, 5rem) 1rem 3rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 700ms ease, visibility 0s linear 700ms;
+}
+
+.calendar-screen.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.calendar-content {
+  width: min(100%, 1100px);
+  text-align: center;
+}
+
+.calendar-screen h1 {
+  font-size: clamp(2rem, 5.4vw, 3.3rem);
+}
+
+.calendar-hint {
+  margin: 0.9rem 0 1.8rem;
+  color: #ffe9c9;
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.55rem, 1.8vw, 1rem);
+}
+
+.calendar-tile {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  aspect-ratio: 1;
+  overflow: hidden;
+  place-items: center;
+  padding: 0;
+  border: 3px solid #e4c69b;
+  border-radius: 0.65rem;
+  color: var(--cream);
+  background: var(--red);
+  box-shadow: 0 4px 0 rgb(58 15 24 / 60%), 0 8px 14px rgb(40 10 16 / 24%);
+  cursor: pointer;
+  text-align: center;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.calendar-tile:hover:not(.is-locked):not(.is-open) {
+  z-index: 1;
+  transform: translateY(-3px) rotate(-1deg);
+  box-shadow: 0 7px 0 rgb(58 15 24 / 60%), 0 12px 18px rgb(40 10 16 / 28%);
+}
+
+.calendar-tile:focus-visible,
+.discover-button:focus-visible,
+.dialog-close:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.tile-message {
+  display: -webkit-box;
+  overflow: hidden;
+  padding: 0.45rem;
+  font-size: clamp(0.65rem, 1.45vw, 0.95rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.tile-number-fallback {
+  display: none;
+  color: var(--wine-dark);
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 700;
+}
+
+.calendar-tile.has-no-image .tile-number-fallback {
+  display: block;
+}
+
+.tile-door {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--kraft);
+}
+
+.tile-door img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tile-door img.is-missing {
+  display: none;
+}
+
+.calendar-tile.is-locked .tile-door {
+  filter: grayscale(0.8) brightness(0.72);
+}
+
+.lock-icon {
+  position: absolute;
+  right: 0.35rem;
+  bottom: 0.3rem;
+  display: grid;
+  width: 1.6rem;
+  height: 1.6rem;
+  place-items: center;
+  border: 1px solid rgb(255 243 220 / 55%);
+  border-radius: 50%;
+  color: var(--cream);
+  background: rgb(76 20 32 / 88%);
+  font-family: Arial, sans-serif;
+  font-size: 0.85rem;
+}
+
+.calendar-tile.is-falling .tile-door {
+  animation: fall-away 720ms cubic-bezier(0.5, 0, 0.8, 0.35) forwards;
+  pointer-events: none;
+}
+
+.calendar-tile.is-shaking {
+  animation: shake 350ms ease-in-out;
+}
+
+.feedback {
+  min-height: 1.5em;
+  margin: 1rem 0 0;
+  color: var(--cream);
+  font-size: 1rem;
+}
+
+.message-dialog {
+  width: min(90vw, 540px);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  color: var(--wine-dark);
+  background: transparent;
+  box-shadow: var(--shadow);
+}
+
+.message-dialog::backdrop {
+  background: rgb(34 8 15 / 72%);
+  backdrop-filter: blur(3px);
+}
+
+.message-dialog__paper {
+  position: relative;
+  padding: clamp(2rem, 7vw, 3rem);
+  border: 5px solid #d5b687;
+  border-radius: 1rem;
+  background-color: var(--cream);
+  background-image: repeating-linear-gradient(0deg, transparent 0 30px, rgb(116 29 43 / 7%) 30px 31px);
+}
+
+.message-dialog .eyebrow {
+  color: var(--wine);
+}
+
+.message-dialog h2 {
+  margin: 0 2rem 1rem 0;
+  color: var(--wine);
+  font-size: 1.8rem;
+}
+
+.dialog-message {
+  font-size: 1.15rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.dialog-message a {
+  color: #8d1d30;
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.dialog-close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.8rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  color: var(--cream);
+  background: var(--wine);
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+@keyframes fall-away {
+  to {
+    opacity: 0;
+    transform: translate(0.4rem, 120%) rotate(9deg);
+  }
+}
+
+@keyframes shake {
+  25% { transform: translateX(-5px) rotate(-2deg); }
+  50% { transform: translateX(5px) rotate(2deg); }
+  75% { transform: translateX(-3px) rotate(-1deg); }
+}
+
+@media (max-width: 700px) {
+  .calendar-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .tile-message {
+    padding: 0.35rem;
+    font-size: clamp(0.62rem, 2.4vw, 0.82rem);
+    line-clamp: 3;
+    -webkit-line-clamp: 3;
+  }
+}
+
+@media (max-width: 380px) {
+  .calendar-grid {
+    gap: 0.45rem;
+  }
+
+  .calendar-tile {
+    border-width: 2px;
+    border-radius: 0.45rem;
+  }
+
+  .lock-icon {
+    right: 0.2rem;
+    bottom: 0.2rem;
+    width: 1.3rem;
+    height: 1.3rem;
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
